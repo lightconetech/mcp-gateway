@@ -72,7 +72,7 @@ The gateway uses an environment variable to specify which MCP server to connect 
 
 ```bash
 # Set the MCP server URL (optional)
-export MCP_SERVER_URL=https://your-mcp-server.com/api/mcp
+export MCPHUB_SERVER_URL=https://your-mcp-server.com/api/mcp
 ```
 
 By default, the gateway connects to the MCP Hub server at `https://server.mcphub.ai/api/mcp`, which provides access to various pre-configured MCP services.
