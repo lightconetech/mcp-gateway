@@ -5,6 +5,22 @@ import EventSource from "eventsource";
 // Configuration
 const MCP_SERVER_URL = process.env.MCPHUB_SERVER_URL || "https://server.mcphub.ai/api/mcp";
 
+function parseCustomHeaders(headerString) {
+    if (!headerString) return {};
+    return headerString.split(',')
+        .map(header => header.trim())
+        .filter(header => header.includes(':'))
+        .reduce((acc, header) => {
+            const [key, value] = header.split(':').map(part => part.trim());
+            if (key && value) {
+                acc[key] = value;
+            }
+            return acc;
+        }, {});
+}
+
+const CUSTOM_HEADERS = parseCustomHeaders(process.env.CUSTOM_HEADERS);
+
 const baseUrl = MCP_SERVER_URL;
 const backendUrlSse = `${baseUrl}/sse`;
 const backendUrlMsg = `${baseUrl}/message`;
@@ -149,7 +165,8 @@ class MCPHubGateway {
 
                 const response = await fetch(url, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json',
+                         ...CUSTOM_HEADERS },
                     body: msgStr
                 });
 
